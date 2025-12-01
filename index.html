@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -150,4 +151,1104 @@
     }
 
     .step-tabs {
-      display
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .step-tab {
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      border: 1px solid rgba(0,0,0,0.06);
+      background: rgba(255,255,255,0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+                  color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .step-tab span.step-index {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      background: rgba(24,123,123,0.06);
+      color: var(--accent-strong);
+    }
+
+    .step-tab.active {
+      background: #122826;
+      color: #f9fafb;
+      border-color: #122826;
+      transform: translateY(-1px);
+    }
+
+    .step-tab.active span.step-index {
+      background: #f3faf7;
+      color: #122826;
+      font-weight: 600;
+    }
+
+    .step-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-hint span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-strong);
+    }
+
+    /* CANVAS / SLIDES */
+    .canvas {
+      margin-top: 4px;
+      background: var(--bg-alt);
+      border-radius: 24px;
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(0,0,0,0.04);
+      box-shadow: var(--shadow-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slides {
+      position: relative;
+      min-height: 260px;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateX(12px) translateY(8px);
+      pointer-events: none;
+      transition:
+        opacity var(--transition-med),
+        transform var(--transition-med);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) translateY(0);
+      pointer-events: auto;
+    }
+
+    /* SLIDE 1 – Overview */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.25fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .overview-left {
+      padding-right: 4px;
+    }
+
+    .overview-heading {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .overview-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.06);
+      background: rgba(255,255,255,0.9);
+    }
+
+    .timeline-card {
+      background: #141f1f;
+      border-radius: 18px;
+      color: #f9fafb;
+      padding: 14px 14px 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(142,227,213,0.35), transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(250,220,165,0.35), transparent 50%);
+      opacity: 0.9;
+      z-index: -1;
+    }
+
+    .timeline-title {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .timeline-items {
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 68px minmax(0, 1fr);
+      gap: 6px;
+      align-items: baseline;
+    }
+
+    .timeline-label {
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .timeline-text {
+      opacity: 0.86;
+    }
+
+    .overview-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 11px 12px;
+      border: 1px solid rgba(0,0,0,0.05);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .mini-meter {
+      margin-top: 6px;
+      height: 5px;
+      border-radius: 999px;
+      background: #e5ded1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mini-meter span {
+      position: absolute;
+      inset: 0;
+      width: 70%;
+      background: linear-gradient(90deg, #0d5454, #1fb3a3);
+    }
+
+    /* SLIDE 2 – Authors */
+    .authors-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1.3fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .authors-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .authors-panel,
+    .legend-panel {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 14px 14px 10px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.04);
+    }
+
+    .section-title {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 20px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .section-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .author-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .author-card {
+      position: relative;
+      background: #faf7f1;
+      border-radius: 16px;
+      padding: 10px 11px 9px;
+      cursor: pointer;
+      border: 1px solid rgba(0,0,0,0.04);
+      transition:
+        transform var(--transition-med),
+        box-shadow var(--transition-med),
+        border-color var(--transition-med),
+        background var(--transition-med);
+      overflow: hidden;
+    }
+
+    .author-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(24,123,123,0.10), transparent 55%);
+      opacity: 0;
+      transition: opacity var(--transition-med);
+      pointer-events: none;
+    }
+
+    .author-card:hover {
+      transform: translateY(-3px) translateX(1px);
+      box-shadow: 0 20px 32px rgba(0,0,0,0.12);
+      border-color: rgba(24,123,123,0.6);
+      background: #fdf9f4;
+    }
+
+    .author-card:hover::before {
+      opacity: 1;
+    }
+
+    .author-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .author-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .author-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .author-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .author-pill {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #ffffffcc;
+      border: 1px solid rgba(0,0,0,0.08);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .author-summary {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .author-detail {
+      margin-top: 7px;
+      font-size: 12px;
+      color: #3d3a33;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-med);
+    }
+
+    .author-card.expanded .author-detail {
+      max-height: 240px;
+    }
+
+    .author-detail ul {
+      list-style: none;
+      margin-top: 3px;
+    }
+
+    .author-detail li {
+      margin-bottom: 4px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .author-detail li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .author-toggle {
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .legend-grid {
+      display: grid;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .legend-item {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      position: relative;
+    }
+
+    .legend-dot::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+    }
+
+    .legend-label {
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 1px;
+    }
+
+    /* SLIDE 3 – Policy insights */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.3fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .policy-left {
+      background: #121a1a;
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      color: #f9fafb;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .policy-left::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(111,216,195,0.35), transparent 55%),
+        radial-gradient(circle at 90% 100%, rgba(252,215,143,0.35), transparent 55%);
+      opacity: 0.8;
+      z-index: -1;
+    }
+
+    .policy-title {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .policy-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .insight-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .insight-item {
+      padding: 8px 9px;
+      border-radius: 13px;
+      border: 1px dashed rgba(255,255,255,0.26);
+      background: rgba(2,10,10,0.35);
+      font-size: 12px;
+      color: #e9f2f1;
+      position: relative;
+      overflow: hidden;
+      transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+      cursor: default;
+    }
+
+    .insight-item strong {
+      display: block;
+      font-size: 12px;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .insight-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(24,123,123,0.22), transparent 55%);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      pointer-events: none;
+    }
+
+    .insight-item:hover {
+      background: rgba(3,20,22,0.75);
+      border-color: rgba(214,248,240,0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 26px rgba(0,0,0,0.6);
+    }
+
+    .insight-item:hover::after {
+      opacity: 1;
+    }
+
+    .policy-right {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 12px 13px 10px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.05);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .policy-right strong {
+      color: var(--text-main);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .tags-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px dashed rgba(0,0,0,0.18);
+      background: rgba(255,255,255,0.9);
+      position: relative;
+      cursor: default;
+    }
+
+    .tag[data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: 50%;
+      bottom: 120%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 11px;
+      background: #121a1a;
+      color: #f9fafb;
+      padding: 4px 7px;
+      border-radius: 7px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+      z-index: 5;
+    }
+
+    .tag[data-tooltip]:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    /* FOOTER CONTROLS */
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      border: 1px solid rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.95);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-main);
+      transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        color var(--transition-fast);
+    }
+
+    .btn span.icon {
+      font-size: 13px;
+    }
+
+    .btn.primary {
+      background: #122826;
+      color: #f9fafb;
+      border-color: #122826;
+    }
+
+    .btn.primary:hover {
+      background: #0e1e1d;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 22px rgba(0,0,0,0.3);
+    }
+
+    .btn.secondary:hover {
+      background: #f5f0e9;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 16px rgba(0,0,0,0.12);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .progress {
+      flex: 1;
+      min-width: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .progress-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: #e4ddd2;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      position: absolute;
+      inset: 0;
+      width: 33.33%;
+      background: linear-gradient(90deg, #0d5454, #22b3a4);
+      transition: width var(--transition-med);
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .small-note {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .shell {
+        padding: 16px 14px 14px;
+        border-radius: 24px;
+      }
+      .canvas {
+        padding: 12px 11px 10px;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <section class="shell" aria-label="Interactive canvas on pre-Schumpeterian innovation">
+      <!-- TOP BAR -->
+      <header class="top-bar">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Interactive chapter · 04
+        </div>
+        <div class="top-meta">
+          <span class="meta-chip">History of Economic Thought</span>
+          <span class="meta-chip">Innovation Systems</span>
+          <span class="meta-chip">List · Babbage · von Thünen</span>
+        </div>
+      </header>
+
+      <!-- TITLE -->
+      <div class="title-block">
+        <h1 class="title">The pre-Schumpeterian concept of innovation</h1>
+        <p class="subtitle">
+          Before Joseph Schumpeter, thinkers like <strong>Friedrich List, Charles Babbage</strong>
+          and <strong>Johann Heinrich von Thünen</strong> had already outlined a systemic,
+          collective view of innovation that anticipated today’s National Innovation Systems.
+        </p>
+      </div>
+
+      <!-- STEP NAV -->
+      <nav class="step-nav" aria-label="Canvas steps">
+        <div class="step-tabs">
+          <button class="step-tab active" data-step="1">
+            <span class="step-index">1</span>
+            Overview
+          </button>
+          <button class="step-tab" data-step="2">
+            <span class="step-index">2</span>
+            Pioneer economists
+          </button>
+          <button class="step-tab" data-step="3">
+            <span class="step-index">3</span>
+            Policy insights
+          </button>
+        </div>
+        <div class="step-hint">
+          <span class="dot"></span>
+          Navigate the canvas: click a step or use Next / Back
+        </div>
+      </nav>
+
+      <!-- CANVAS -->
+      <section class="canvas">
+        <div class="slides">
+          <!-- SLIDE 1 -->
+          <article class="slide active" data-step="1" aria-label="Overview">
+            <div class="overview-grid">
+              <div class="overview-left">
+                <h2 class="overview-heading">From individual genius to systemic innovation</h2>
+                <p class="overview-text">
+                  The chapter revisits nineteenth-century authors who already saw innovation as
+                  a <strong>collective, path-dependent process</strong> shaped by institutions,
+                  infrastructures and territory—long before Schumpeter or modern innovation theory.
+                </p>
+                <div class="pill-row">
+                  <span class="pill">Innovation ≠ invention</span>
+                  <span class="pill">Capabilities &amp; learning</span>
+                  <span class="pill">Institutions &amp; State</span>
+                  <span class="pill">Territorial context</span>
+                </div>
+
+                <h3 class="overview-heading">What this interactive canvas shows</h3>
+                <p class="overview-text">
+                  Move through the three steps to explore (1) the historical backdrop,
+                  (2) how List, Babbage and von Thünen contributed to a pre-Schumpeterian
+                  innovation framework and (3) why all this matters for today’s
+                  innovation policies and public–private ecosystems.
+                </p>
+              </div>
+
+              <aside class="overview-right">
+                <div class="timeline-card">
+                  <div class="timeline-title">Timeline snapshot</div>
+                  <div class="timeline-items">
+                    <div class="timeline-item">
+                      <div class="timeline-label">List</div>
+                      <div class="timeline-text">National capabilities, railways and productive forces as
+                        the cornerstone of innovation and development.</div>
+                    </div>
+                    <div class="timeline-item">
+                      <div class="timeline-label">Babbage</div>
+                      <div class="timeline-text">Factory organisation and division of labour as engines of
+                        cumulative technical knowledge.</div>
+                    </div>
+                    <div class="timeline-item">
+                      <div class="timeline-label">v. Thünen</div>
+                      <div class="timeline-text">Spatial patterns, transport costs and incentives driving
+                        where and how techniques can be adopted.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stat-card">
+                  <strong>Key question</strong>
+                  How would innovation policy look if we started not from isolated inventors,
+                  but from this early systemic view of capabilities, institutions and space?
+                  <div class="mini-meter">
+                    <span></span>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </article>
+
+          <!-- SLIDE 2 -->
+          <article class="slide" data-step="2" aria-label="Pioneer economists">
+            <div class="authors-layout">
+              <section class="authors-panel">
+                <h2 class="section-title">Pioneer economists</h2>
+                <p class="section-body">
+                  Click on each card to unfold how they contributed to a <strong>pre-Schumpeterian</strong>
+                  theory of innovation.
+                </p>
+
+                <div class="author-grid">
+                  <!-- List -->
+                  <article class="author-card" data-author="list">
+                    <div class="author-header">
+                      <div class="author-main">
+                        <span class="author-name">Friedrich List</span>
+                        <span class="author-tag">National capabilities &amp; infrastructure</span>
+                      </div>
+                      <span class="author-pill">Proto-National Innovation System</span>
+                    </div>
+                    <p class="author-summary">
+                      Innovation as a national project: building productive forces, not just
+                      accumulating capital.
+                    </p>
+                    <div class="author-detail">
+                      <ul>
+                        <li>Stressed the role of <em>productive forces</em>: education, transport,
+                            industry and institutions.</li>
+                        <li>Argued that the State must nurture strategic sectors to enable
+                            long-term learning and upgrading.</li>
+                        <li>Shifted the focus from individual inventors to
+                            <strong>national capabilities</strong> and policy.</li>
+                      </ul>
+                    </div>
+                    <div class="author-toggle">Click to expand / collapse</div>
+                  </article>
+
+                  <!-- Babbage -->
+                  <article class="author-card" data-author="babbage">
+                    <div class="author-header">
+                      <div class="author-main">
+                        <span class="author-name">Charles Babbage</span>
+                        <span class="author-tag">Organisation of production</span>
+                      </div>
+                      <span class="author-pill">Learning inside the factory</span>
+                    </div>
+                    <p class="author-summary">
+                      Showed how division of labour and factory routines generate
+                      cumulative technical knowledge.
+                    </p>
+                    <div class="author-detail">
+                      <ul>
+                        <li>Linked <strong>organisation of work</strong> with the emergence of new
+                            skills and process innovations.</li>
+                        <li>Highlighted feedback loops between machinery, workers’ know-how
+                            and management practices.</li>
+                        <li>Anticipated later ideas about firms as
+                            <em>repositories of knowledge</em>.</li>
+                      </ul>
+                    </div>
+                    <div class="author-toggle">Click to expand / collapse</div>
+                  </article>
+
+                  <!-- von Thünen -->
+                  <article class="author-card" data-author="thunen">
+                    <div class="author-header">
+                      <div class="author-main">
+                        <span class="author-name">Johann Heinrich von Thünen</span>
+                        <span class="author-tag">Spatial context &amp; incentives</span>
+                      </div>
+                      <span class="author-pill">Environment &amp; diffusion</span>
+                    </div>
+                    <p class="author-summary">
+                      Connected innovation with location, transport costs and incentives
+                      across the territory.
+                    </p>
+                    <div class="author-detail">
+                      <ul>
+                        <li>Showed how <strong>space and distance</strong> shape which techniques are
+                            viable and profitable.</li>
+                        <li>Suggested that new methods diffuse unevenly across regions,
+                            depending on infrastructure and markets.</li>
+                        <li>Helps us read innovation as territorially embedded, not neutral.</li>
+                      </ul>
+                    </div>
+                    <div class="author-toggle">Click to expand / collapse</div>
+                  </article>
+                </div>
+              </section>
+
+              <aside class="legend-panel">
+                <h2 class="section-title">From authors to systems</h2>
+                <p class="section-body">
+                  Together, these authors anticipate the idea of <strong>National Innovation Systems</strong>:
+                  innovation as the outcome of coordinated investments in knowledge, organisation
+                  and space.
+                </p>
+                <div class="legend-grid">
+                  <div class="legend-item">
+                    <div class="legend-dot"></div>
+                    <div>
+                      <div class="legend-label">Capabilities</div>
+                      Accumulated skills, infrastructures and institutions that make
+                      innovation possible.
+                    </div>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-dot"></div>
+                    <div>
+                      <div class="legend-label">Collective learning</div>
+                      Firms, workers, engineers and policymakers interacting around
+                      concrete problems and opportunities.
+                    </div>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-dot"></div>
+                    <div>
+                      <div class="legend-label">Territory</div>
+                      Space, distance and connectivity shaping the adoption and diffusion
+                      of new techniques.
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </article>
+
+          <!-- SLIDE 3 -->
+          <article class="slide" data-step="3" aria-label="Policy insights">
+            <div class="policy-grid">
+              <section class="policy-left">
+                <div class="policy-title">Why it matters today</div>
+                <div class="policy-subtitle">Key insights for innovation policy</div>
+
+                <div class="insight-list">
+                  <div class="insight-item">
+                    <strong>1. Innovation is systemic, not purely individualistic</strong>
+                    List, Babbage and von Thünen already treated innovation as the outcome of
+                    interactions among firms, workers, infrastructure and the State.
+                  </div>
+
+                  <div class="insight-item">
+                    <strong>2. Capabilities are built, not given</strong>
+                    They anticipated the modern focus on capability building: education,
+                    technical skills, transport networks and industrial ecosystems as
+                    pre-conditions for innovation.
+                  </div>
+
+                  <div class="insight-item">
+                    <strong>3. The State as enabler of collective learning</strong>
+                    Rather than “picking winners” in a narrow sense, these authors point
+                    to the State as architect of the institutional and physical environment
+                    where learning and experimentation become viable.
+                  </div>
+
+                  <div class="insight-item">
+                    <strong>4. Innovation is cumulative and path-dependent</strong>
+                    Innovation emerges through gradual, path-dependent processes in which
+                    past investments, routines and spatial patterns shape future options.
+                  </div>
+                </div>
+              </section>
+
+              <aside class="policy-right">
+                <div>
+                  <strong>Reading this from today’s perspective</strong>
+                  The chapter speaks directly to current debates on
+                  <em>mission-oriented policies, public–private partnerships, regional
+                  development and strategic autonomy</em>.
+                </div>
+                <div>
+                  <strong>Concept tags</strong>
+                  <div class="tags-cloud">
+                    <span class="tag" data-tooltip="Innovation embedded in infrastructures, skills and institutions.">Innovation systems</span>
+                    <span class="tag" data-tooltip="Building long-term capabilities rather than short-term cost-cutting.">Capability building</span>
+                    <span class="tag" data-tooltip="Public action as shaper of markets and learning environments.">Enabling State</span>
+                    <span class="tag" data-tooltip="Innovation processes influenced by geography and connectivity.">Spatial economics</span>
+                    <span class="tag" data-tooltip="Historical ideas informing current strategies for I+D+i.">History for policy</span>
+                  </div>
+                </div>
+                <div>
+                  <strong>How to use this canvas</strong>
+                  Use it as a visual companion when sharing or presenting the chapter in
+                  academic talks, policy workshops or online posts (e.g. LinkedIn).
+                </div>
+              </aside>
+            </div>
+          </article>
+        </div>
+
+        <!-- CONTROLS -->
+        <footer class="controls">
+          <div class="btn-group">
+            <button class="btn secondary" id="prevBtn">
+              <span class="icon">←</span> Back
+            </button>
+            <button class="btn primary" id="nextBtn">
+              Next <span class="icon">→</span>
+            </button>
+          </div>
+          <div class="progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-labels">
+              <span id="progressText">Step 1 of 3 · Overview</span>
+              <span>Click, hover &amp; explore</span>
+            </div>
+          </div>
+        </footer>
+
+        <div class="small-note">
+          Based on Chapter 4 – “The Pre-Schumpeterian Concept of Innovation”.
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    // STEP NAVIGATION
+    const stepsTotal = 3;
+    let currentStep = 1;
+
+    const stepTabs = document.querySelectorAll(".step-tab");
+    const slides = document.querySelectorAll(".slide");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function updateUI() {
+      // Activate slide
+      slides.forEach(slide => {
+        slide.classList.toggle("active", Number(slide.dataset.step) === currentStep);
+      });
+
+      // Activate tab
+      stepTabs.forEach(tab => {
+        tab.classList.toggle("active", Number(tab.dataset.step) === currentStep);
+      });
+
+      // Buttons state
+      prevBtn.disabled = currentStep === 1;
+      nextBtn.disabled = currentStep === stepsTotal;
+
+      // Progress bar
+      const pct = (currentStep / stepsTotal) * 100;
+      progressFill.style.width = pct + "%";
+
+      // Progress label
+      const labels = {
+        1: "Step 1 of 3 · Overview",
+        2: "Step 2 of 3 · Pioneer economists",
+        3: "Step 3 of 3 · Policy insights"
+      };
+      progressText.textContent = labels[currentStep];
+    }
+
+    function goToStep(step) {
+      if (step < 1 || step > stepsTotal) return;
+      currentStep = step;
+      updateUI();
+    }
+
+    stepTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const step = Number(tab.dataset.step);
+        goToStep(step);
+      });
+    });
+
+    prevBtn.addEventListener("click", () => goToStep(currentStep - 1));
+    nextBtn.addEventListener("click", () => goToStep(currentStep + 1));
+
+    // AUTHOR CARDS – expand/collapse
+    document.querySelectorAll(".author-card").forEach(card => {
+      card.addEventListener("click", () => {
+        card.classList.toggle("expanded");
+      });
+    });
+
+    // Initial UI
+    updateUI();
+  </script>
+</body>
+</html>
